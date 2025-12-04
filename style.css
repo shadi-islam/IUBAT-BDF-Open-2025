@@ -1,0 +1,115 @@
+:root {
+    --primary-red: #8B0000;
+    --bright-red: #ff1a1a;
+    --dark-bg: #050505;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- HERO & BACKGROUND --- */
+#hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    /* Ensure image is in same folder */
+    background-image: url('1764874560876_Artboard\ 1\ copy\ 3.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Flex alignment to push scroll indicator to bottom */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 20px;
+}
+
+/* Mobile Adjustments for Image Scaling */
+@media (max-width: 768px) {
+    #hero {
+        background-size: cover; 
+        background-position: center;
+    }
+}
+
+/* --- ANIMATED MIST OVERLAY --- */
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 1; 
+    pointer-events: none;
+}
+
+.fog-layer {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(139,0,0,0.15) 0%, transparent 60%);
+    filter: blur(60px);
+    opacity: 0.6;
+    mix-blend-mode: screen;
+}
+
+/* --- FLOATING NAV PILL --- */
+.glass-pill {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.nav-link {
+    position: relative;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* Hover underline effect */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--bright-red);
+    transition: width 0.3s;
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* --- REGISTRATION MODAL --- */
+#reg-modal {
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+#reg-modal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.timer-box {
+    border: 1px solid rgba(139, 0, 0, 0.5);
+    background: rgba(20, 0, 0, 0.6);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}

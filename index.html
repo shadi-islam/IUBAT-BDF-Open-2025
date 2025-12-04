@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IUBAT-BDF Open 2025</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@700&family=Montserrat:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased">
+
+    <!-- Background Animation (Mist) -->
+    <div id="canvas-container">
+        <div class="fog-layer layer-1"></div>
+        <div class="fog-layer layer-2"></div>
+    </div>
+
+    <!-- Navigation (Centered Floating Pill) -->
+    <!-- This centers the nav so it doesn't cover top-left/top-right logos -->
+    <div class="fixed top-0 left-0 w-full z-50 flex justify-center pt-3 px-4 pointer-events-none">
+        <nav class="glass-pill pointer-events-auto flex items-center gap-4 md:gap-8 px-4 md:px-8 py-2 md:py-3 transition-all duration-300">
+            <!-- Mini Logo -->
+            <div class="font-anton text-red-500 text-xl tracking-wider mr-2 border-r border-gray-600 pr-4">DFI</div>
+            
+            <!-- Links -->
+            <a href="#hero" class="nav-link text-white text-xs md:text-sm font-bold uppercase hover:text-red-400 transition hidden md:block">Home</a>
+            <a href="#about" class="nav-link text-white text-xs md:text-sm font-bold uppercase hover:text-red-400 transition hidden md:block">About</a>
+            
+            <!-- Register Button (Integrated in Nav to save space) -->
+            <button id="nav-reg-btn" class="bg-red-900 hover:bg-red-700 text-white text-xs md:text-sm font-bold uppercase px-5 py-2 rounded-full transition shadow-[0_0_15px_rgba(139,0,0,0.5)] border border-red-500/30 flex items-center gap-2">
+                <span>Register</span>
+                <span class="animate-pulse">●</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="hero">
+        <!-- The visual content is in the background image. 
+             We removed the big button to avoid covering the "Debaters Don't Lie" text. -->
+             
+        <!-- A subtle scroll indicator at the very bottom -->
+        <div class="absolute bottom-6 text-gray-400 text-[10px] md:text-xs uppercase tracking-[0.3em] animate-bounce opacity-70">
+            Scroll for Details
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-24 px-6 md:px-20 bg-black z-10 border-t border-red-900/30">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="h-1 w-12 bg-red-600"></div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white font-anton tracking-wide">About The Event</h2>
+            </div>
+            
+            <div class="prose prose-lg prose-invert text-gray-300 leading-relaxed font-light">
+                <p class="mb-6">
+                    The <span class="text-red-500 font-bold">IUBAT-BDF Open 2025</span> is a premier national debate competition following the <strong class="text-white">Asian Parliamentary (AP)</strong> format.
+                </p>
+                <p class="mb-6">
+                    Designed as an 'Open' category tournament, it offers a unique platform where both current students and distinguished alumni from different educational institutions compete on the same stage.
+                </p>
+                <p>
+                    This flagship event is hosted by the <strong class="text-white">International University of Business Agriculture and Technology (IUBAT)</strong> and organized by the <strong class="text-white">Debating Forum of IUBAT (DFI)</strong> in strategic association with the <strong class="text-white">Bangladesh Debate Federation (BDF)</strong>.
+                </p>
+            </div>
+            
+            <!-- Dates Card -->
+            <div class="mt-12 p-8 border border-red-900/30 bg-gradient-to-b from-red-900/10 to-transparent rounded-xl text-center backdrop-blur-sm">
+                 <h3 class="text-xl text-red-500 mb-2 font-anton uppercase tracking-widest">Mark Your Calendar</h3>
+                 <p class="text-white text-2xl md:text-4xl font-bold font-oswald">December 26–27, 2025</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-gray-900 text-center relative z-10">
+        <p class="text-gray-600 text-xs tracking-wider">© 2025 Debating Forum of IUBAT.</p>
+    </footer>
+
+    <!-- REGISTRATION MODAL / CLOCK -->
+    <div id="reg-modal" class="fixed inset-0 z-[100] flex flex-col items-center justify-center">
+        <!-- Close Button -->
+        <button id="close-modal" class="absolute top-8 right-8 text-white text-4xl hover:text-red-500 transition focus:outline-none">&times;</button>
+        
+        <h2 class="text-2xl md:text-5xl font-bold mb-10 text-center uppercase tracking-wider text-white drop-shadow-[0_0_10px_rgba(255,0,0,0.8)] px-4">
+            Pre-Registration Opens In
+        </h2>
+
+        <!-- Timer Grid -->
+        <div class="flex flex-wrap justify-center gap-3 md:gap-6 px-4">
+            <div class="timer-box w-20 h-20 md:w-32 md:h-32 flex flex-col items-center justify-center rounded-lg">
+                <span id="days" class="text-3xl md:text-5xl font-bold text-white font-anton">00</span>
+                <span class="text-[10px] md:text-xs text-red-400 uppercase tracking-widest mt-1">Days</span>
+            </div>
+            <div class="timer-box w-20 h-20 md:w-32 md:h-32 flex flex-col items-center justify-center rounded-lg">
+                <span id="hours" class="text-3xl md:text-5xl font-bold text-white font-anton">00</span>
+                <span class="text-[10px] md:text-xs text-red-400 uppercase tracking-widest mt-1">Hours</span>
+            </div>
+            <div class="timer-box w-20 h-20 md:w-32 md:h-32 flex flex-col items-center justify-center rounded-lg">
+                <span id="minutes" class="text-3xl md:text-5xl font-bold text-white font-anton">00</span>
+                <span class="text-[10px] md:text-xs text-red-400 uppercase tracking-widest mt-1">Mins</span>
+            </div>
+            <div class="timer-box w-20 h-20 md:w-32 md:h-32 flex flex-col items-center justify-center rounded-lg border-red-500/50">
+                <span id="seconds" class="text-3xl md:text-5xl font-bold text-red-500 font-anton">00</span>
+                <span class="text-[10px] md:text-xs text-red-400 uppercase tracking-widest mt-1">Secs</span>
+            </div>
+        </div>
+
+        <p class="mt-8 text-gray-500 uppercase tracking-widest text-xs">From Next Monday</p>
+        
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
